@@ -1,0 +1,731 @@
+/* =====================================================
+  LIGHT OVERLAY
+===================================================== */
+
+.create-ticket-overlay {
+  position: fixed;
+  inset: 0;
+
+  z-index: 99999;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  background: rgba(15, 23, 42, 0.46);
+
+  padding: 24px;
+
+  box-sizing: border-box;
+}
+
+
+/* =====================================================
+   MAIN DIALOG BOX
+===================================================== */
+
+.create-ticket-dialog {
+  width: 760px;
+  max-width: 92vw;
+
+  max-height: 88vh;
+
+  background: #ffffff;
+
+  border: 1px solid #e2e8f0;
+
+  border-radius: 12px;
+
+  overflow: hidden;
+
+  display: flex;
+  flex-direction: column;
+
+  color: #1f2937;
+  color-scheme: light;
+
+  box-shadow:
+    0 24px 70px rgba(15, 23, 42, 0.24);
+}
+
+
+/* =====================================================
+   HEADER
+===================================================== */
+
+.create-dialog-header {
+  height: 62px;
+
+  flex-shrink: 0;
+
+  display: flex;
+
+  align-items: center;
+
+  justify-content: space-between;
+
+  padding: 0 20px;
+
+  border-bottom: 1px solid #e2e8f0;
+}
+
+
+.dialog-title-area {
+  display: flex;
+
+  align-items: center;
+
+  gap: 11px;
+}
+
+
+.ticket-dialog-icon {
+  width: 30px;
+  height: 30px;
+
+  display: flex;
+
+  align-items: center;
+  justify-content: center;
+
+  border-radius: 6px;
+
+  background: #eff6ff;
+
+  color: #2563eb;
+
+  font-size: 13px;
+}
+
+
+.dialog-overline {
+  display: none;
+}
+
+
+.dialog-title-area h2 {
+  margin: 0;
+
+  font-size: 18px;
+
+  font-weight: 600;
+
+  color: #111827;
+}
+
+
+.dialog-close-button {
+  width: 32px;
+  height: 32px;
+
+  display: flex;
+
+  align-items: center;
+  justify-content: center;
+
+  border: none;
+
+  border-radius: 6px;
+
+  background: transparent;
+
+  color: #64748b;
+
+  cursor: pointer;
+
+  font-size: 15px;
+}
+
+
+.dialog-close-button:hover {
+  background: #f1f5f9;
+
+  color: #1f2937;
+}
+
+
+/* =====================================================
+   FORM BODY
+===================================================== */
+
+.create-ticket-form {
+  overflow-y: auto;
+
+  padding: 18px 32px 0;
+
+  box-sizing: border-box;
+}
+
+
+/* scrollbar */
+
+.create-ticket-form::-webkit-scrollbar {
+  width: 7px;
+}
+
+
+.create-ticket-form::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+
+.create-ticket-form::-webkit-scrollbar-thumb {
+  background: #cbd5e1;
+
+  border-radius: 10px;
+}
+
+
+/* =====================================================
+   LABELS
+===================================================== */
+
+.create-ticket-form label {
+  display: block;
+
+  margin-bottom: 7px;
+
+  color: #475569;
+
+  font-size: 12px;
+
+  font-weight: 500;
+}
+
+
+.required {
+  color: #ef7272;
+
+  margin-left: 3px;
+}
+
+
+/* =====================================================
+   COMMON INPUTS
+===================================================== */
+
+.create-ticket-form input,
+.create-ticket-form textarea,
+.create-ticket-form select {
+  width: 100%;
+
+  box-sizing: border-box;
+
+  background: #ffffff;
+
+  border: 1px solid #cbd5e1;
+
+  border-radius: 6px;
+
+  color: #1f2937;
+
+  outline: none;
+
+  font-family: inherit;
+
+  font-size: 12px;
+}
+
+
+.create-ticket-form input,
+.create-ticket-form select {
+  height: 38px;
+
+  padding: 0 11px;
+}
+
+
+.create-ticket-form textarea {
+  padding: 10px 11px;
+
+  resize: vertical;
+}
+
+
+.create-ticket-form input::placeholder,
+.create-ticket-form textarea::placeholder {
+  color: #94a3b8;
+}
+
+
+.create-ticket-form input:focus,
+.create-ticket-form textarea:focus,
+.create-ticket-form select:focus {
+  border-color: #6d9fe8;
+
+  box-shadow:
+    0 0 0 1px rgba(101, 152, 236, 0.15);
+}
+
+
+/* =====================================================
+   SUMMARY
+===================================================== */
+
+.summary-section {
+  margin-top: 0;
+}
+
+
+.summary-section small {
+  display: none;
+}
+
+
+/* =====================================================
+   CUSTOMER
+===================================================== */
+
+.customer-section {
+  margin-top: 14px;
+}
+
+
+/* =====================================================
+   DESCRIPTION
+===================================================== */
+
+.description-section {
+  margin-top: 14px;
+}
+
+
+.create-ticket-dialog .description-section {
+  margin-right: 0;
+  margin-left: 0;
+  padding: 0;
+  background: transparent;
+}
+
+
+.description-section textarea {
+  min-height: 82px;
+
+  max-height: 140px;
+}
+
+
+.create-ticket-dialog .description-section textarea {
+  background: #ffffff;
+  border-color: #cbd5e1;
+  color: #1f2937;
+}
+
+
+/* =====================================================
+   STATUS
+===================================================== */
+
+.field-section {
+  margin-top: 14px;
+}
+
+
+.status-select-wrapper {
+  position: relative;
+
+  display: flex;
+
+  align-items: center;
+}
+
+
+.status-select-wrapper svg {
+  position: absolute;
+
+  left: 11px;
+
+  color: #64748b;
+
+  font-size: 13px;
+
+  pointer-events: none;
+}
+
+
+.status-select-wrapper select {
+  padding-left: 32px;
+}
+
+
+/* =====================================================
+   TABS
+===================================================== */
+
+.ticket-tabs {
+  height: 42px;
+
+  display: flex;
+
+  align-items: flex-end;
+
+  gap: 20px;
+
+  margin-top: 18px;
+
+  border-bottom: 1px solid #e2e8f0;
+}
+
+
+.ticket-tabs button {
+  height: 42px;
+
+  position: relative;
+
+  border: none;
+
+  background: transparent;
+
+  color: #64748b;
+
+  font-size: 12px;
+
+  cursor: pointer;
+
+  padding: 0 0 10px;
+}
+
+
+.ticket-tabs button.active {
+  color: #2563eb;
+}
+
+
+.ticket-tabs button.active::after {
+  content: "";
+
+  position: absolute;
+
+  left: 0;
+  right: 0;
+  bottom: -1px;
+
+  height: 2px;
+
+  background: #2563eb;
+}
+
+
+/* =====================================================
+   GENERAL TAB
+===================================================== */
+
+.general-tab {
+  padding-bottom: 5px;
+}
+
+
+/* =====================================================
+   PRIORITY
+===================================================== */
+
+.priority-wrapper,
+.assignee-wrapper,
+.label-input {
+  position: relative;
+
+  display: flex;
+
+  align-items: center;
+}
+
+
+.priority-wrapper svg,
+.assignee-wrapper svg,
+.label-input svg {
+  position: absolute;
+
+  left: 11px;
+
+  color: #64748b;
+
+  font-size: 12px;
+
+  pointer-events: none;
+}
+
+
+.priority-wrapper select,
+.assignee-wrapper select,
+.label-input input {
+  padding-left: 32px;
+}
+
+
+/* =====================================================
+   PARENT
+===================================================== */
+
+.parent-field {
+  height: 38px;
+
+  display: flex;
+
+  align-items: center;
+
+  padding: 0 11px;
+
+  box-sizing: border-box;
+
+  border: 1px solid #cbd5e1;
+
+  border-radius: 6px;
+
+  background: #f8fafc;
+
+  color: #64748b;
+
+  font-size: 12px;
+}
+
+
+/* =====================================================
+   ATTACHMENT
+===================================================== */
+
+.attachment-box {
+  position: relative;
+
+  height: 64px;
+
+  box-sizing: border-box;
+
+  margin: 0 !important;
+
+  border: 1px dashed #cbd5e1;
+
+  border-radius: 6px;
+
+  background: #f8fafc;
+
+  display: flex !important;
+
+  flex-direction: column;
+
+  align-items: center;
+
+  justify-content: center;
+
+  gap: 5px;
+
+  color: #64748b !important;
+
+  cursor: pointer;
+}
+
+
+.attachment-box:hover {
+  background: #eff6ff;
+
+  border-color: #6d9fe8;
+}
+
+
+.attachment-box svg {
+  font-size: 17px;
+
+  color: #64748b;
+}
+
+
+.attachment-box span {
+  font-size: 11px;
+
+  color: #64748b;
+}
+
+
+.attachment-box input {
+  position: absolute;
+
+  inset: 0;
+
+  opacity: 0;
+
+  cursor: pointer;
+}
+
+
+.field-section small {
+  display: none;
+}
+
+
+/* =====================================================
+   ADDITIONAL TAB
+===================================================== */
+
+.additional-tab {
+  padding-bottom: 10px;
+}
+
+
+.comment-box {
+  position: relative;
+}
+
+
+.comment-box svg {
+  position: absolute;
+
+  left: 11px;
+  top: 11px;
+
+  color: #64748b;
+
+  font-size: 12px;
+}
+
+
+.comment-box textarea {
+  padding-left: 31px;
+
+  min-height: 100px;
+}
+
+
+/* =====================================================
+   FOOTER
+===================================================== */
+
+.create-dialog-footer {
+  min-height: 58px;
+
+  flex-shrink: 0;
+
+  box-sizing: border-box;
+
+  display: flex;
+
+  align-items: center;
+
+  justify-content: space-between;
+
+  margin-top: 8px;
+
+  padding: 10px 32px;
+
+  border-top: 1px solid #e2e8f0;
+
+  background: #f8fafc;
+}
+
+
+.footer-comment {
+  display: flex;
+
+  align-items: center;
+
+  gap: 7px;
+
+  color: #64748b;
+
+  font-size: 10px;
+}
+
+
+.footer-comment svg {
+  font-size: 12px;
+}
+
+
+.footer-actions {
+  display: flex;
+
+  align-items: center;
+
+  gap: 8px;
+}
+
+
+.cancel-button,
+.create-button {
+  height: 34px;
+
+  padding: 0 15px;
+
+  border-radius: 6px;
+
+  font-size: 12px;
+
+  font-weight: 500;
+
+  cursor: pointer;
+
+  display: flex;
+
+  align-items: center;
+
+  justify-content: center;
+
+  gap: 7px;
+}
+
+
+.cancel-button {
+  border: 1px solid #cbd5e1;
+
+  background: #ffffff;
+
+  color: #475569;
+}
+
+
+.cancel-button:hover {
+  background: #f1f5f9;
+
+  color: #1f2937;
+}
+
+
+.create-button {
+  border: none;
+
+  background: #2563eb;
+
+  color: #ffffff;
+}
+
+
+.create-button:hover {
+  background: #1d4ed8;
+}
+
+
+/* =====================================================
+   MOBILE
+===================================================== */
+
+@media (max-width: 700px) {
+
+  .create-ticket-overlay {
+    padding: 10px;
+  }
+
+
+  .create-ticket-dialog {
+    width: 100%;
+
+    max-width: 100%;
+
+    max-height: 94vh;
+  }
+
+
+  .create-ticket-form {
+    padding-left: 18px;
+    padding-right: 18px;
+  }
+
+
+  .create-dialog-footer {
+    padding-left: 18px;
+    padding-right: 18px;
+  }
+
+
+  .footer-comment {
+    display: none;
+  }
+
+}

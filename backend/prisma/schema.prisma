@@ -1,0 +1,192 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+}
+
+enum Role {
+  SUPER_ADMIN
+  SUPPORT_MANAGER
+  SUPPORT_AGENT
+  CUSTOMER
+}
+
+enum TicketStatus {
+  OPEN
+  ASSIGNED
+  IN_PROGRESS
+  WAITING_FOR_CUSTOMER
+  RESOLVED
+  CLOSED
+}
+
+enum TicketPriority {
+  LOW
+  MEDIUM
+  HIGH
+  URGENT
+}
+
+enum CommentType {
+  CUSTOMER
+  AGENT
+  INTERNAL
+}
+
+enum NotificationType {
+  TICKET_CREATED
+  TICKET_ASSIGNED
+  COMMENT_ADDED
+  STATUS_CHANGED
+  SLA_WARNING
+  SLA_BREACHED
+  TICKET_RESOLVED
+}
+
+model User {
+  id          Int      @id @default(autoincrement())
+  name        String
+  email       String   @unique
+  password    String
+  phone       String?
+  role        Role
+  isActive    Boolean  @default(true)
+  createdAt   DateTime @default(now())
+  updatedAt   DateTime @updatedAt
+
+  customerProfile Customer?
+
+  createdTickets  Ticket[]        @relation("TicketCreator")
+  assignedTickets Ticket[]        @relation("AssignedAgent")
+  comments        TicketComment[]
+  notifications   Notification[]
+  assignments     TicketAssignment[]
+  feedbacks       Feedback[]
+}
+
+model Customer {
+  id        Int      @id @default(autoincrement())
+  name      String
+  email     String   @unique
+  phone     String?
+  company   String?
+  address   String?
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  userId    Int?     @unique
+  user      User?    @relation(fields: [userId], references: [id])
+
+  tickets   Ticket[]
+  feedbacks Feedback[]
+}
+
+model Ticket {
+  id            Int            @id @default(autoincrement())
+  ticketNumber  String         @unique
+  subject       String
+  description   String
+  category      String?
+  status        TicketStatus   @default(OPEN)
+  priority      TicketPriority @default(MEDIUM)
+
+  slaResponseAt   DateTime?
+  slaResolutionAt DateTime?
+
+  firstResponseAt DateTime?
+  resolvedAt      DateTime?
+  closedAt        DateTime?
+
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  customerId Int
+  customer   Customer @relation(fields: [customerId], references: [id])
+
+  createdById Int
+  createdBy   User @relation("TicketCreator", fields: [createdById], references: [id])
+
+  assignedAgentId Int?
+  assignedAgent   User? @relation("AssignedAgent", fields: [assignedAgentId], references: [id])
+
+  comments     TicketComment[]
+  assignments  TicketAssignment[]
+  notifications Notification[]
+  feedback     Feedback?
+
+  @@index([status])
+  @@index([priority])
+  @@index([customerId])
+  @@index([assignedAgentId])
+  @@index([createdAt])
+}
+
+model TicketAssignment {
+  id         Int      @id @default(autoincrement())
+  assignedAt DateTime @default(now())
+  unassignedAt DateTime?
+
+  ticketId Int
+  ticket   Ticket @relation(fields: [ticketId], references: [id], onDelete: Cascade)
+
+  agentId Int
+  agent   User @relation(fields: [agentId], references: [id])
+
+  @@index([ticketId])
+  @@index([agentId])
+}
+
+model TicketComment {
+  id        Int         @id @default(autoincrement())
+  message   String
+  type      CommentType
+  createdAt DateTime    @default(now())
+
+  ticketId Int
+  ticket   Ticket @relation(fields: [ticketId], references: [id], onDelete: Cascade)
+
+  userId Int
+  user   User @relation(fields: [userId], references: [id])
+
+  @@index([ticketId])
+  @@index([createdAt])
+}
+
+model Notification {
+  id        Int              @id @default(autoincrement())
+  title     String
+  message   String
+  type      NotificationType
+  isRead    Boolean          @default(false)
+  createdAt DateTime         @default(now())
+
+  userId Int
+  user   User @relation(fields: [userId], references: [id])
+
+  ticketId Int?
+  ticket   Ticket? @relation(fields: [ticketId], references: [id], onDelete: Cascade)
+
+  @@index([userId])
+  @@index([isRead])
+}
+
+model Feedback {
+  id        Int      @id @default(autoincrement())
+  rating    Int
+  comment   String?
+  createdAt DateTime @default(now())
+
+  ticketId Int    @unique
+  ticket   Ticket @relation(fields: [ticketId], references: [id], onDelete: Cascade)
+
+  customerId Int
+  customer   Customer @relation(fields: [customerId], references: [id])
+
+  submittedById Int?
+  submittedBy   User? @relation(fields: [submittedById], references: [id])
+
+  @@index([customerId])
+  @@index([rating])
+}

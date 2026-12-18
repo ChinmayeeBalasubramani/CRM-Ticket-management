@@ -1,0 +1,577 @@
+/* =========================================
+   FEEDBACK PAGE
+========================================= */
+
+.feedback-page {
+  min-height: 100vh;
+  background: #f4f7fb;
+}
+
+.feedback-main {
+  margin-left: 278px;
+  min-height: 100vh;
+}
+
+.feedback-content {
+  padding: 30px 34px 45px;
+  max-width: 1500px;
+}
+
+
+/* =========================================
+   PAGE HEADER
+========================================= */
+
+.feedback-page-header {
+  margin-bottom: 26px;
+}
+
+.feedback-title-section {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+}
+
+.feedback-title-icon {
+  width: 48px;
+  height: 48px;
+  border-radius: 13px;
+  background: #eaf1ff;
+  color: #2563eb;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  font-size: 24px;
+}
+
+.feedback-title-section h1 {
+  margin: 0;
+
+  font-size: 27px;
+  font-weight: 700;
+
+  color: #172033;
+  letter-spacing: -0.4px;
+}
+
+.feedback-title-section p {
+  margin: 6px 0 0;
+
+  font-size: 14px;
+  color: #7c8799;
+}
+
+
+/* =========================================
+   STATISTICS
+========================================= */
+
+.feedback-stats {
+  display: grid;
+
+  grid-template-columns:
+    repeat(3, minmax(0, 1fr));
+
+  gap: 18px;
+
+  margin-bottom: 25px;
+}
+
+.feedback-stat-card {
+  background: #ffffff;
+
+  border: 1px solid #e5eaf1;
+  border-radius: 14px;
+
+  padding: 20px;
+
+  display: flex;
+  align-items: center;
+
+  gap: 16px;
+
+  box-shadow:
+    0 3px 12px rgba(25, 40, 70, 0.04);
+}
+
+.feedback-stat-icon {
+  width: 48px;
+  height: 48px;
+
+  border-radius: 12px;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  font-size: 20px;
+}
+
+.feedback-stat-icon.blue {
+  background: #eaf1ff;
+  color: #2563eb;
+}
+
+.feedback-stat-icon.yellow {
+  background: #fff7df;
+  color: #e4a600;
+}
+
+.feedback-stat-icon.green {
+  background: #e8f8ef;
+  color: #16a05d;
+}
+
+.feedback-stat-info {
+  display: flex;
+  flex-direction: column;
+}
+
+.feedback-stat-info span {
+  font-size: 13px;
+  color: #7d8798;
+
+  margin-bottom: 4px;
+}
+
+.feedback-stat-info strong {
+  font-size: 24px;
+  line-height: 1.2;
+
+  color: #172033;
+}
+
+.feedback-stat-info small {
+  font-size: 11px;
+  color: #98a1af;
+
+  margin-top: 3px;
+}
+
+.feedback-stat-info .rating-out-of {
+  font-size: 14px;
+  color: #8c95a5;
+}
+
+
+/* =========================================
+   MAIN SECTION
+========================================= */
+
+.feedback-section {
+  background: #ffffff;
+
+  border: 1px solid #e5eaf1;
+  border-radius: 15px;
+
+  box-shadow:
+    0 4px 15px rgba(25, 40, 70, 0.04);
+
+  overflow: hidden;
+}
+
+.feedback-section-header {
+  padding: 21px 23px;
+
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+
+  border-bottom: 1px solid #edf0f4;
+}
+
+.feedback-section-header h2 {
+  margin: 0;
+
+  font-size: 17px;
+  font-weight: 650;
+
+  color: #202a3a;
+}
+
+.feedback-section-header p {
+  margin: 5px 0 0;
+
+  font-size: 12px;
+  color: #8b95a5;
+}
+
+.feedback-total-badge {
+  padding: 7px 12px;
+
+  background: #f3f6fa;
+
+  border: 1px solid #e5eaf0;
+
+  border-radius: 8px;
+
+  font-size: 12px;
+  font-weight: 600;
+
+  color: #667184;
+}
+
+
+/* =========================================
+   EMPTY STATE
+========================================= */
+
+.feedback-empty {
+  min-height: 320px;
+
+  display: flex;
+  flex-direction: column;
+
+  align-items: center;
+  justify-content: center;
+
+  text-align: center;
+
+  padding: 40px 25px;
+}
+
+.feedback-empty-icon {
+  width: 64px;
+  height: 64px;
+
+  border-radius: 18px;
+
+  background: #eef3ff;
+  color: #4675d8;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  font-size: 26px;
+
+  margin-bottom: 18px;
+}
+
+.feedback-empty h3 {
+  margin: 0;
+
+  font-size: 17px;
+  color: #273246;
+}
+
+.feedback-empty p {
+  max-width: 450px;
+
+  margin: 8px 0 18px;
+
+  font-size: 13px;
+  line-height: 1.6;
+
+  color: #8a94a4;
+}
+
+.feedback-empty-hint {
+  padding: 9px 14px;
+
+  border-radius: 8px;
+
+  background: #f7f9fc;
+
+  color: #8a94a4;
+
+  font-size: 12px;
+}
+
+.feedback-empty-hint span {
+  color: #f2b52c;
+  margin-right: 5px;
+}
+
+
+/* =========================================
+   FEEDBACK LIST
+========================================= */
+
+.feedback-list {
+  padding: 22px;
+
+  display: grid;
+
+  grid-template-columns:
+    repeat(2, minmax(0, 1fr));
+
+  gap: 17px;
+}
+
+
+/* =========================================
+   FEEDBACK CARD
+========================================= */
+
+.feedback-card {
+  border: 1px solid #e6eaf0;
+
+  border-radius: 12px;
+
+  padding: 18px;
+
+  background: #ffffff;
+
+  transition:
+    transform 0.2s ease,
+    box-shadow 0.2s ease,
+    border-color 0.2s ease;
+}
+
+.feedback-card:hover {
+  transform: translateY(-2px);
+
+  border-color: #d7dfeb;
+
+  box-shadow:
+    0 8px 22px rgba(30, 45, 70, 0.07);
+}
+
+
+/* =========================================
+   CUSTOMER
+========================================= */
+
+.feedback-card-top {
+  display: flex;
+
+  align-items: flex-start;
+  justify-content: space-between;
+
+  gap: 15px;
+
+  margin-bottom: 17px;
+}
+
+.feedback-customer {
+  display: flex;
+
+  align-items: center;
+
+  gap: 11px;
+}
+
+.feedback-avatar {
+  width: 38px;
+  height: 38px;
+
+  border-radius: 10px;
+
+  background: #eaf1ff;
+  color: #3167d8;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  font-size: 14px;
+  font-weight: 700;
+}
+
+.feedback-customer h3 {
+  margin: 0;
+
+  font-size: 14px;
+  font-weight: 650;
+
+  color: #263044;
+}
+
+.feedback-customer p {
+  margin: 4px 0 0;
+
+  font-size: 11px;
+
+  color: #929bab;
+}
+
+
+/* =========================================
+   RATING
+========================================= */
+
+.feedback-rating {
+  display: flex;
+
+  align-items: center;
+
+  gap: 3px;
+
+  padding-top: 4px;
+}
+
+.feedback-rating svg {
+  font-size: 13px;
+}
+
+.feedback-rating span {
+  margin-left: 5px;
+
+  font-size: 11px;
+  font-weight: 600;
+
+  color: #6e788a;
+}
+
+.star-filled {
+  color: #f3b52c;
+}
+
+.star-empty {
+  color: #d7dce5;
+}
+
+
+/* =========================================
+   TICKET
+========================================= */
+
+.feedback-ticket {
+  display: flex;
+
+  align-items: center;
+  justify-content: space-between;
+
+  padding: 10px 12px;
+
+  border-radius: 8px;
+
+  background: #f7f9fc;
+
+  margin-bottom: 14px;
+}
+
+.feedback-ticket span {
+  font-size: 11px;
+  color: #8993a4;
+}
+
+.feedback-ticket strong {
+  font-size: 12px;
+  color: #3869c8;
+}
+
+
+/* =========================================
+   COMMENT
+========================================= */
+
+.feedback-comment-box {
+  display: flex;
+
+  align-items: flex-start;
+
+  gap: 9px;
+
+  padding: 12px;
+
+  border-left: 3px solid #4778df;
+
+  background: #f8faff;
+
+  border-radius: 7px;
+
+  margin-bottom: 13px;
+}
+
+.feedback-comment-box svg {
+  margin-top: 2px;
+
+  color: #4778df;
+
+  font-size: 13px;
+
+  flex-shrink: 0;
+}
+
+.feedback-comment-box p {
+  margin: 0;
+
+  font-size: 12px;
+
+  line-height: 1.6;
+
+  color: #596477;
+}
+
+.feedback-no-comment {
+  padding: 11px 12px;
+
+  background: #fafbfc;
+
+  border-radius: 7px;
+
+  color: #9aa2af;
+
+  font-size: 11px;
+
+  margin-bottom: 13px;
+}
+
+
+/* =========================================
+   DATE
+========================================= */
+
+.feedback-date {
+  font-size: 10px;
+
+  color: #a0a8b5;
+
+  padding-top: 2px;
+}
+
+
+/* =========================================
+   RESPONSIVE
+========================================= */
+
+@media (max-width: 1100px) {
+
+  .feedback-main {
+    margin-left: 250px;
+  }
+
+  .feedback-stats {
+    grid-template-columns: 1fr;
+  }
+
+  .feedback-list {
+    grid-template-columns: 1fr;
+  }
+}
+
+
+@media (max-width: 768px) {
+
+  .feedback-main {
+  margin-left: 278px;
+}
+
+  .feedback-content {
+    padding: 20px;
+  }
+
+  .feedback-title-section {
+    align-items: flex-start;
+  }
+
+  .feedback-section-header {
+    align-items: flex-start;
+
+    flex-direction: column;
+
+    gap: 12px;
+  }
+
+  .feedback-card-top {
+    flex-direction: column;
+  }
+
+  .feedback-rating {
+    padding-top: 0;
+  }
+}

@@ -1,0 +1,236 @@
+.app-header-actions {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+}
+
+.app-header-control {
+  position: relative;
+}
+
+.app-header-icon-button,
+.app-header-profile-button {
+  border: 1px solid #e3e7ee;
+  background: #ffffff;
+  color: #4b5563;
+  cursor: pointer;
+}
+
+.app-header-icon-button {
+  position: relative;
+  width: 42px;
+  height: 42px;
+  border-radius: 10px;
+  display: grid;
+  place-items: center;
+  font-size: 16px;
+}
+
+.app-header-icon-button:hover,
+.app-header-profile-button:hover {
+  border-color: #2864eb;
+  color: #2864eb;
+}
+
+.app-header-badge {
+  position: absolute;
+  top: -6px;
+  right: -6px;
+  min-width: 18px;
+  height: 18px;
+  padding: 0 4px;
+  border: 2px solid #f5f7fb;
+  border-radius: 20px;
+  background: #ef4444;
+  color: #ffffff;
+  display: grid;
+  place-items: center;
+  font-size: 9px;
+  font-weight: 700;
+}
+
+.app-header-profile-button {
+  width: auto;
+  min-height: 42px;
+  padding: 0;
+  border: 0;
+  border-radius: 50%;
+  background: transparent;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+}
+
+.app-header-avatar {
+  width: 42px;
+  height: 42px;
+  border-radius: 50%;
+  background: #dbeafe;
+  color: #2563eb;
+  display: grid;
+  place-items: center;
+  font-size: 11px;
+  font-weight: 700;
+}
+
+.app-header-avatar.large {
+  width: 42px;
+  height: 42px;
+}
+
+.app-header-user-text {
+  display: grid;
+  gap: 2px;
+  text-align: left;
+}
+
+.app-profile-summary div {
+  display: grid;
+  gap: 2px;
+}
+
+.app-header-user-text strong,
+.app-profile-summary strong {
+  color: #172033;
+  font-size: 12px;
+}
+
+.app-header-user-text small,
+.app-profile-summary small {
+  color: #718096;
+  font-size: 10px;
+}
+
+.app-header-dropdown {
+  position: absolute;
+  top: calc(100% + 10px);
+  right: 0;
+  width: 320px;
+  z-index: 1100;
+  overflow: hidden;
+  border: 1px solid #e3e7ee;
+  border-radius: 12px;
+  background: #ffffff;
+  box-shadow: 0 15px 40px rgba(0, 0, 0, 0.14);
+}
+
+.app-dropdown-heading,
+.app-profile-summary {
+  padding: 14px 16px;
+  border-bottom: 1px solid #edf0f4;
+}
+
+.app-dropdown-heading {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.app-dropdown-heading div {
+  display: grid;
+  gap: 4px;
+}
+
+.app-dropdown-heading span {
+  color: #718096;
+  font-size: 11px;
+}
+
+.app-dropdown-heading button,
+.app-notification-item,
+.app-profile-dropdown > button {
+  border: 0;
+  background: transparent;
+  cursor: pointer;
+}
+
+.app-dropdown-heading button {
+  color: #2864eb;
+  font-size: 11px;
+  font-weight: 600;
+}
+
+.app-notification-item {
+  width: 100%;
+  padding: 12px 16px;
+  display: grid;
+  gap: 4px;
+  position: relative;
+  text-align: left;
+  border-bottom: 1px solid #f0f2f5;
+}
+
+.app-notification-item:hover {
+  background: #f7f9fc;
+}
+
+.app-notification-item span {
+  padding-right: 20px;
+  color: #172033;
+  font-size: 12px;
+  font-weight: 600;
+}
+
+.app-notification-item small {
+  color: #718096;
+  font-size: 11px;
+}
+
+.app-notification-item svg {
+  position: absolute;
+  top: 14px;
+  right: 16px;
+  color: #2864eb;
+  font-size: 11px;
+}
+
+.app-notification-item.read span {
+  font-weight: 400;
+}
+
+.app-dropdown-empty {
+  margin: 0;
+  padding: 20px 16px;
+  color: #718096;
+  font-size: 12px;
+}
+
+.app-profile-summary {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.app-profile-dropdown > button {
+  width: 100%;
+  padding: 12px 16px;
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  color: #374151;
+  text-align: left;
+  font-size: 12px;
+}
+
+.app-profile-dropdown > button:hover {
+  background: #f7f9fc;
+  color: #2864eb;
+}
+
+@media (max-width: 620px) {
+  .app-header-user-text {
+    display: grid;
+  }
+
+  .app-header-user-text strong {
+    display: none;
+  }
+
+  .app-header-dropdown {
+    position: fixed;
+    top: 76px;
+    right: 16px;
+    width: min(320px, calc(100vw - 32px));
+  }
+}
